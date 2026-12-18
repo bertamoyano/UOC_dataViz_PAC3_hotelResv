@@ -1,6 +1,3 @@
-# PAC 3 · Web de storytelling
-
-Documentació de l’esquelet del projecte. Entrada per a Codex a [AGENTS.md](AGENTS.md), disseny a [ARCHITECTURE.md](ARCHITECTURE.md) i fase actual a [docs/ESTAT.md](docs/ESTAT.md).
 
 ## Previsualització local
 
