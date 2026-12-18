@@ -7,7 +7,7 @@ from shutil import copyfile
 
 from content.exploracio import sections as exploration_sections
 from content.historia import DESCRIPTION, TITLE, introduction, sections as story_sections
-from content.metode import storyboard
+from content.metode import DESCRIPTION as METHOD_DESCRIPTION, sections as method_sections
 from src.analysis.exploracio import aggregate
 
 
@@ -36,13 +36,8 @@ PAGES = {
     ),
     "metode/index.html": (
         "Mètode i procés",
-        "Les fonts, els criteris de càlcul i les decisions que guien la visualització.",
-        (
-            ("fonts-i-preparacio", "Fonts i preparació", "<p>Fonts, cobertura, filtres i criteris de càlcul.</p>"),
-            ("storyboard-i-decisions", "Guió gràfic i decisions", storyboard()),
-            ("limitacions-i-proces", "Limitacions i procés", "<p>Registre de revisions, ús d’IA i verificació de les aportacions.</p>"),
-            ("referencies", "Referències", "<p>Fitxes de les fonts de dades i de disseny.</p>"),
-        ),
+        METHOD_DESCRIPTION,
+        (),
     ),
 }
 
@@ -54,8 +49,10 @@ def render_page(route, title, description, sections):
     scripts = ""
     scaffold = " data-scaffold"
     is_story = route == "index.html"
-    if route == EXPLORATION or is_story:
+    is_method = route == "metode/index.html"
+    if route == EXPLORATION or is_story or is_method:
         scaffold = ""
+    if route == EXPLORATION or is_story:
         scripts = "\n".join(
             f'  <script defer src="{escape(relpath(f"assets/{name}", start=page_directory))}"></script>'
             for name in (PLOTLY, "grafics.js")
@@ -142,7 +139,8 @@ def build_site(output):
     data = aggregate(ROOT / "inputs" / "hotel_bookings.csv")
     asset_output = output / "assets"
     asset_output.mkdir(parents=True, exist_ok=True)
-    for filename in ("estil.css", "costa-portuguesa.jpg", PLOTLY, "grafics.js"):
+    for filename in ("estil.css", "costa-portuguesa.jpg", "lisboa.jpg", "algarve.jpg",
+                     "portugal-continental.svg", PLOTLY, "grafics.js"):
         copyfile(ROOT / "assets" / filename, asset_output / filename)
 
     for route, (title, description, sections) in PAGES.items():
@@ -151,6 +149,8 @@ def build_site(output):
             sections = story_sections(data)
         elif route == EXPLORATION:
             sections = exploration_sections(data)
+        elif route == "metode/index.html":
+            sections = method_sections(data)
         target = output / route
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render_page(route, title, description, sections), encoding="utf-8")

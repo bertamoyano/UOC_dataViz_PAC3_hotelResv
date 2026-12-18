@@ -86,8 +86,10 @@ class LeadSummary:
 def read_bookings(path):
     bookings = []
     missing_children = 0
+    original_columns = 0
     with path.open(encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source)
+        original_columns = len(reader.fieldnames or ())
         missing_fields = REQUIRED_FIELDS.difference(reader.fieldnames or ())
         if missing_fields:
             raise ValueError(f"Falten columnes al CSV: {', '.join(sorted(missing_fields))}.")
@@ -122,7 +124,7 @@ def read_bookings(path):
                 adr, values["is_canceled"], status == "Check-Out",
                 row["market_segment"].strip() or "Undefined",
             ))
-    return bookings, missing_children
+    return bookings, missing_children, original_columns
 
 
 def filtered_sample(bookings):
@@ -287,7 +289,7 @@ def summer_lead(bookings):
 
 
 def aggregate(path):
-    original, missing_children = read_bookings(path)
+    original, missing_children, original_columns = read_bookings(path)
     sample, filter_counts = filtered_sample(original)
     first, last = min(row.arrival for row in original), max(row.arrival for row in original)
     first_week = monday(first)
@@ -319,8 +321,10 @@ def aggregate(path):
     monthly_lead, yearly_lead, segment_lead = summer_lead(sample)
     return {
         "original_total": len(original),
+        "original_columns": original_columns,
         "original_hotels": Counter(row.hotel for row in original),
         "total": len(sample),
+        "hotel_totals": Counter(row.hotel for row in sample),
         "missing_children": missing_children,
         "filter_counts": filter_counts,
         "first": first,

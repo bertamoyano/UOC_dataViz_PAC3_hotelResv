@@ -13,6 +13,7 @@ from src.presentation.grafics import CITY_COLOR, PALE_GREEN, RESORT_COLOR, detai
 CITY, RESORT = HOTELS
 HOTEL_NAMES = {CITY: "Hotel urbà", RESORT: "Complex turístic"}
 HOTEL_COLORS = {CITY: CITY_COLOR, RESORT: RESORT_COLOR}
+BIG_IDEA_FINAL = "La diferència de cancel·lació entre els dos hotels varia segons l'antelació i el segment comercial, fins al punt que, en el tram de 181 dies o més, la taxa és més alta a l'hotel urbà en grups i al complex turístic en agències en línia."
 MONTHS = (
     "gener", "febrer", "març", "abril", "maig", "juny",
     "juliol", "agost", "setembre", "octubre", "novembre", "desembre",
@@ -206,7 +207,7 @@ def global_cancellation(data):
         f"A la mostra filtrada, es cancel·len el {percent(rates[CITY, 'total'].percent)} "
         f"de les reserves de l’hotel urbà i el {percent(rates[RESORT, 'total'].percent)} "
         f"de les del complex turístic. La bretxa de {number(gap(rates, 'total'), 1)} punts percentuals "
-        "obre la comparació a igual antelació. El color de cada hotel identifica la part cancel·lada i el to clar, la resta.",
+        "obre la comparació dins de cada tram d'antelació. El color de cada hotel identifica la part cancel·lada i el to clar, la resta.",
         traces, table("Cancel·lació global a la mostra filtrada", ("Hotel", "Cancel·lades", "Resta", "Total"), rows),
         yaxis={"title": {"text": "Proporció de reserves"}, "range": [0, 100], "dtick": 20, "ticksuffix": " %"},
         barmode="stack",
@@ -687,7 +688,7 @@ def sections(data):
         f"<p>La taxa de cancel·lació és més alta a l’urbà en tots cinc trams. En quatre, la bretxa és inferior "
         f"als {number(gap(rates, 'total'), 1)} punts globals. Passa de {number(gap(rates, LEAD_BANDS[0]), 1)} punts "
         f"al primer tram a {number(gap(rates, LEAD_BANDS[-1]), 1)} punts al darrer.</p>" + baseline_cancellation(data),
-        "Amb una antelació similar i dins del mateix segment comercial, quin hotel té la taxa més alta?",
+        "Dins del mateix tram d'antelació i del mateix segment comercial, quin hotel té la taxa de cancel·lació més alta?",
         segment_heatmap(data) + key_segment_result(data) + long_cancellation(data) + cancel_robustness(data),
         f"A partir de 181 dies, l’urbà té la taxa més alta en grups ({percent(groups[0].percent)} i "
         f"{percent(groups[1].percent)}), mentre que en agències en línia la té el complex "
@@ -714,7 +715,7 @@ def sections(data):
         findings(data)
         + '<aside class="requadre-big-idea" aria-labelledby="etiqueta-big-idea">'
         + '<p class="etiqueta-big-idea" id="etiqueta-big-idea">Big Idea</p>'
-        + '<p class="frase-big-idea">La diferència de cancel·lació entre els dos hotels varia segons l’antelació i el segment comercial. En les reserves fetes amb 181 dies o més, l’urbà té la taxa més alta en grups i el complex, en agències en línia.</p>'
+        + f'<p class="frase-big-idea">{BIG_IDEA_FINAL}</p>'
         + '<div class="context-big-idea">'
         + '<p><strong>Públic</strong><br>Responsables de reserves i operacions hoteleres.</p>'
         + '<p><strong>Objectiu</strong><br>Mostrar com el detall per antelació i segment ajuda a identificar quins grups convé revisar quan es comparen les taxes de cancel·lació.</p>'
