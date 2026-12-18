@@ -302,17 +302,17 @@ def sections(data):
         + '<article><h4>Antelació i presència de menors</h4><p><strong>Expectativa inicial</strong> Les reserves amb menors tindrien més antelació, sobretot al complex i a l’estiu.</p><p><strong>Resultat i revisió</strong> Al complex, la relació és superior en dos de tres estius; a l’urbà és negativa o nul·la en les comparacions de juliol i agost agrupades per any.</p><p><strong>Decisió</strong> Troballa secundària: depèn del període, l’hotel i el segment.</p></article></div>'
         + '<p><a href="../exploracio/index.html#contrast-cancel-lacio">Consulta les proves detallades a Exploració.</a></p>'
         + '<h3>La IA com a suport a l’aprenentatge i al desenvolupament</h3>'
-        + '<p>S’han utilitzat eines d’IA generativa per explorar alternatives analítiques i narratives, proposar redaccions, revisar-ne la claredat i assistir en la implementació. ChatGPT ha servit per plantejar i revisar alternatives de contingut, anàlisi i disseny; Codex integrat a VS Code, per desenvolupar el codi i aplicar les iteracions acordades.</p>'
-        + '<p>Les propostes s’han contrastat amb els resultats, s’han revisat per detectar ambigüitats i s’han modificat quan les dades o la lectura visual ho requerien.</p>'
-        + _table("Aportacions de la IA i revisió", ("Consulta", "Aportació", "Decisió i comprovació"), [
-            ("Més profunditat analítica", "Comparacions segmentades i contrastos addicionals.", "Ampliació de l’anàlisi i selecció de preguntes amb potencial narratiu."),
-            ("Selecció de Big Idea", "Alternatives sobre tarifes i cancel·lacions.", "Tria de cancel·lacions per antelació i segment."),
-            ("Narrativa massa estadística", "Recursos visuals i composicions diferents.", "Més context geogràfic i varietat visual."),
-            ("Naturalesa dels segments", "Revisió del significat de `market_segment`.", "Glossari, mosaic global i comparació de composició."),
-            ("Context dels hotels", "Mapa i fotografies de Lisboa i l’Algarve.", "Context geogràfic incorporat a Història."),
-            ("Troballa principal", "Gràfic de punts connectats.", "Escala comuna per llegir magnitud i canvi de sentit."),
-            ("Amplitud del tram llarg", "Revisió de la interpretació de 181+ dies.", "Conclusions delimitades al mateix tram i formulades descriptivament."),
-        ])
+        + '<p>Durant el desenvolupament del projecte s\'han utilitzat eines d\'intel·ligència artificial generativa com a suport per comprendre conceptes, explorar alternatives metodològiques i narratives, revisar les interpretacions i facilitar la implementació tècnica de la visualització.</p>'
+        + '<p>Les propostes s\'han valorat de manera crítica, tenint en compte les evidències disponibles, els objectius de l\'anàlisi i les necessitats del públic destinatari. ChatGPT s\'ha utilitzat com a eina de consulta i reflexió, i Codex, integrat a Visual Studio Code, com a assistent de desenvolupament.</p>'
+        + _table("Aportacions de la IA i revisió crítica", ("Àmbit de suport", "Ús de la IA", "Revisió i decisió pròpia"), [
+            ("Comprensió de les dades", "Aclariment del significat d'algunes variables i conceptes estadístics.", "Interpretació de les variables en el context de les dades hoteleres i identificació de les limitacions."),
+            ("Aprofundiment analític", "Discussió d'alternatives metodològiques i possibles comprovacions addicionals.", "Selecció dels contrastos rellevants, revisió dels resultats i valoració de la solidesa de les troballes."),
+            ("Implementació dels càlculs", "Assistència en la programació dels càlculs i les visualitzacions.", "Revisió de la coherència dels resultats amb les dades i els objectius de l'anàlisi."),
+            ("Organització narrativa", "Proposta d'alternatives per estructurar la informació.", "Definició del fil conductor, selecció de les evidències i adaptació al públic destinatari."),
+            ("Disseny visual", "Exploració d'alternatives de representació gràfica i composició visual.", "Selecció dels gràfics, revisió de la jerarquia visual i incorporació de context."),
+            ("Claredat i precisió", "Revisió de textos i detecció de possibles ambigüitats.", "Reformulació de les explicacions per garantir que les conclusions no excedeixin les evidències disponibles."),
+            ("Desenvolupament web", "Assistència amb el codi, la interactivitat i les correccions de format.", "Definició dels requisits, revisió de la visualització i refinament iteratiu del resultat."),
+        ]).replace('class="marc-taula"', 'class="marc-taula taula-ia"', 1)
         + '<h3>De les propostes inicials a les decisions finals</h3><div class="fitxes-critica">'
         + ''.join(f'<article><h4>{escape(title)}</h4><p><strong>Proposta inicial</strong>{escape(initial)}</p><p><strong>Revisió crítica</strong>{escape(review)}</p><p><strong>Decisió final</strong>{escape(decision)}</p></article>' for title, initial, review, decision in (
             ("Profunditat de l’anàlisi", "Comparar taxes per trams d’antelació.", "La comparació localitza la bretxa, però cal caracteritzar les reserves.", "Afegir segments, recomptes, subtrams i composició comuna."),

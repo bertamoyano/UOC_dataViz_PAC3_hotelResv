@@ -371,6 +371,10 @@ details > .marc-taula { margin: 0; border: 0; border-top: 1px solid var(--line);
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
 }
+.taula-ia table { table-layout: fixed; }
+.taula-ia th:nth-child(1), .taula-ia td:nth-child(1) { width: 25%; }
+.taula-ia th:nth-child(2), .taula-ia td:nth-child(2) { width: 35%; }
+.taula-ia th:nth-child(3), .taula-ia td:nth-child(3) { width: 40%; }
 
 .bloc caption {
   padding: .65rem .7rem;
