@@ -1,0 +1,956 @@
+:root {
+  color-scheme: light;
+  --paper: #f7f5ef;
+  --white: #fffefa;
+  --ink: #17362f;
+  --muted: #465e55;
+  --line: #dedfd4;
+  --gold: #f5cb92;
+  --serif: Georgia, "Times New Roman", serif;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #165846; text-underline-offset: .22em; }
+a:hover { color: #713e1b; }
+:focus-visible {
+  outline: 3px solid #166952;
+  outline-offset: 3px;
+}
+
+.amplada {
+  width: min(76rem, calc(100% - 2 * clamp(1rem, 4vw, 3rem)));
+  margin-inline: auto;
+}
+
+.salt-contingut {
+  position: absolute;
+  z-index: 1;
+  inset: .75rem auto auto 1rem;
+  padding: .6rem 1rem;
+  background: var(--white);
+  transform: translateY(-200%);
+}
+
+.salt-contingut:focus { transform: none; }
+
+.capcalera-web {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.barra {
+  min-height: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  color: var(--ink);
+  font-size: 1.06rem;
+  font-weight: 720;
+  letter-spacing: -.025em;
+  text-decoration: none;
+}
+
+.marca-grafic {
+  display: inline-flex;
+  flex: 0 0 2.25rem;
+  height: 2.25rem;
+  align-items: end;
+  justify-content: center;
+  gap: 3px;
+  padding-bottom: .57rem;
+  border-radius: .65rem;
+  background: #193d32;
+}
+
+.marca-grafic i {
+  width: 3px;
+  height: 7px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.marca-grafic i:nth-child(2) { height: 11px; }
+.marca-grafic i:nth-child(3) { height: 16px; }
+
+.navegacio ul, .index-pagina ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navegacio ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+}
+
+.navegacio a {
+  display: block;
+  padding: .55rem .95rem;
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.navegacio a:hover { background: var(--paper); color: var(--ink); }
+.navegacio a[aria-current="page"] {
+  background: #e8eee6;
+  border-color: #d7e2d6;
+  color: var(--ink);
+}
+
+.capcalera-pagina {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 18rem;
+  margin-top: clamp(1rem, 3.2vw, 2.5rem);
+  padding: clamp(1.5rem, 6vw, 4.75rem);
+  border-radius: clamp(1rem, 2vw, 1.75rem);
+  color: #fffdf5;
+  background-color: #153c33;
+  background-image:
+    radial-gradient(ellipse at 92% -10%, #446953 0, transparent 60%),
+    linear-gradient(110deg, #102e27 15%, transparent 85%);
+}
+
+.capcalera-pagina--portada {
+  min-height: clamp(26rem, 43vw, 34rem);
+  align-items: end;
+  padding-bottom: clamp(4.5rem, 9vw, 7rem);
+  background-image:
+    linear-gradient(90deg, rgb(9 33 28 / .94), rgb(9 33 28 / .57) 57%, transparent 100%),
+    linear-gradient(0deg, rgb(9 33 28 / .75), transparent 50%),
+    url("costa-portuguesa.jpg");
+  background-position: center, center, center 57%;
+  background-size: cover;
+}
+
+.presentacio { max-width: 100%; }
+
+.context-pagina {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0 0 .85rem;
+  color: var(--gold);
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.context-pagina::before {
+  content: "";
+  width: 1.65rem;
+  height: 1px;
+  background: currentColor;
+}
+
+h1 {
+  margin: 0;
+  font: 400 clamp(3rem, 6vw, 4.8rem) / 1 var(--serif);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.descripcio {
+  max-width: none;
+  margin: 1.55rem 0 0;
+  color: #fffdf5;
+  font-size: clamp(1rem, 1.65vw, 1.24rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.credit-imatge {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  margin: 0;
+  padding: .25rem .55rem;
+  border-radius: .35rem;
+  color: #fffdf5;
+  background: #15362f;
+  font-size: .72rem;
+}
+
+.cos-pagina {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin-block: clamp(1.65rem, 4vw, 3.5rem) clamp(2.5rem, 6vw, 5rem);
+}
+
+.index-pagina {
+  position: sticky;
+  top: 1rem;
+  padding: .7rem 0 0;
+}
+
+.index-pagina h2 {
+  margin: 0 0 .7rem;
+  color: var(--muted);
+  font-size: .78rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.index-pagina a {
+  display: block;
+  padding: .48rem .7rem;
+  border-left: 2px solid #c7d4c8;
+  color: var(--ink);
+  font-size: .94rem;
+  text-decoration: none;
+}
+
+.index-pagina a:hover {
+  border-color: #a76a36;
+  color: #713e1b;
+  text-decoration: underline;
+}
+
+.blocs { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.2rem); }
+
+.bloc {
+  scroll-margin-top: 1rem;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  border: 1px solid var(--line);
+  border-radius: 1.05rem;
+  background: var(--white);
+  box-shadow: 0 6px 20px rgb(22 53 44 / .04);
+}
+
+.bloc:target { border-color: #7e9c88; }
+
+.bloc h2 {
+  margin: 0 0 1.1rem;
+  font: 400 clamp(1.6rem, 2.8vw, 2.2rem) / 1.18 var(--serif);
+  letter-spacing: -.03em;
+}
+
+.bloc p {
+  max-width: none;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.bloc p + p { margin-top: .85rem; }
+.bloc > h2 + h3 { margin-top: .45rem; }
+.bloc > h2 + p { margin-top: .45rem; }
+
+.bloc a { font-weight: 650; }
+
+.bloc :is(h3, blockquote) {
+  margin: 1.75rem 0 .7rem;
+  font: 400 clamp(1.3rem, 2.45vw, 1.8rem) / 1.24 var(--serif);
+}
+.bloc h4 { margin: 1.35rem 0 .55rem; }
+.bloc :is(h3, h4) + p { margin-top: .25rem; }
+
+.preguntes {
+  display: grid;
+  gap: 1.1rem;
+  margin: 1.15rem 0 0;
+  padding-left: 1.4rem;
+}
+
+.preguntes li { padding-left: .3rem; }
+.preguntes li::marker { color: #854323; font-weight: 700; }
+.preguntes h3 + p { margin-top: .35rem; }
+
+.fitxa-mostres {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+  margin: 1.3rem 0 .75rem;
+}
+
+.fitxa-mostres div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: start;
+  padding: clamp(.55rem, 2vw, 1rem);
+  border: 1px solid #d5e0d4;
+  border-radius: .65rem;
+  background: #edf2eb;
+}
+
+.fitxa-mostres dt { color: var(--muted); font-size: .79rem; }
+.fitxa-mostres dd {
+  margin: 0;
+  font: 400 clamp(1rem, 3.2vw, 1.95rem) / 1.35 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.bloc details {
+  margin-block: 1.1rem .25rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: #faf9f4;
+}
+
+.bloc summary {
+  padding: .8rem 1rem;
+  color: #165846;
+  font-size: .9rem;
+  font-weight: 680;
+  cursor: pointer;
+}
+
+.bloc details > p { padding: .35rem 1rem .85rem; }
+.filtres { margin: 0 .8rem .7rem; padding-left: 1.3rem; }
+.filtres li + li { margin-top: .35rem; }
+
+.figura,
+.hipotesi {
+  margin: 1.4rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.hipotesi > .figura {
+  margin: .55rem 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.figura:target { scroll-margin-top: 1rem; }
+.grafic { min-width: 0; height: clamp(21rem, 39vw, 25rem); }
+.panells-grafic {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: .75rem;
+  margin-top: .55rem;
+}
+.panells-grafic > div { min-width: 0; }
+.panells-grafic h4 { margin: 0; }
+.panells-grafic .grafic { height: 20rem; }
+.passos-contrast { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; margin-block: .85rem; }
+.passos-contrast h4 { margin: 0; color: var(--ink); }
+.passos-contrast p { margin: .15rem 0 0; }
+.figura figcaption { color: var(--muted); font-size: .96rem; }
+.figura .modebar { display: none; }
+.hipotesi > p { margin-top: .75rem; }
+.hipotesi > h3 { margin: 0 0 .7rem; }
+
+.marc-taula {
+  max-width: 100%;
+  margin-block: .9rem 1rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+}
+.bloc .marc-taula + p { margin-top: .95rem; }
+.bloc .marc-taula + :is(h3, h4) { margin-top: 1.8rem; }
+
+details > .marc-taula { margin: 0; border: 0; border-top: 1px solid var(--line); }
+
+.bloc table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  font-size: .875rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.bloc caption {
+  padding: .65rem .7rem;
+  color: var(--muted);
+  text-align: left;
+  font-weight: 640;
+  background: #faf9f4;
+}
+
+.bloc :is(th, td) {
+  padding: .55rem .7rem;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.bloc thead { background: #edf2eb; }
+.bloc tbody tr:nth-child(even) { background: #fafaf6; }
+.bloc th[scope="row"] { font-weight: 650; }
+.bloc .recompte { color: var(--muted); white-space: nowrap; }
+.bloc .nota-taula { margin-top: .4rem; font-size: .84rem; }
+
+#seleccio-idea-principal .taula-troballes {
+  max-width: 100%;
+  min-width: 0;
+}
+
+#seleccio-idea-principal .taula-troballes > .marc-taula {
+  margin-top: .35rem;
+  overscroll-behavior-inline: contain;
+}
+
+#seleccio-idea-principal .marc-taula table {
+  min-width: 58rem;
+}
+
+#seleccio-idea-principal .bloc table,
+#seleccio-idea-principal table {
+  font-size: .9rem;
+}
+
+#seleccio-idea-principal tbody tr:nth-child(2) {
+  background: #f1f5ef;
+}
+
+#seleccio-idea-principal :is(th, td) {
+  padding: .8rem .85rem;
+}
+
+#seleccio-idea-principal tbody td a {
+  display: inline-block;
+  margin: 0 .15rem .18rem 0;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.marca-escollida {
+  display: inline-block;
+  margin-right: .4rem;
+  padding: .08rem .48rem;
+  border: 1px solid #a9c5b7;
+  border-radius: 999px;
+  background: #edf4ef;
+  color: #174e40;
+  font-size: .77rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.requadre-big-idea {
+  margin-top: 1.25rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid #244e42;
+  border-radius: .8rem;
+  background: #173d33;
+  color: #e2e8e4;
+}
+
+.bloc .etiqueta-big-idea {
+  margin: 0 0 .3rem;
+  color: #ffd477;
+  font-size: .82rem;
+  font-weight: 750;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.bloc .frase-big-idea {
+  max-width: none;
+  margin: 0;
+  color: #d8dfdb;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2.7vw, 2.05rem);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.context-big-idea {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 254 250 / 28%);
+}
+
+.context-big-idea p { margin: 0; color: #e2e8e4; }
+.context-big-idea p + p { margin-top: 0; }
+.bloc .context-big-idea strong,
+.bloc .etiqueta-big-idea { color: #ffd477; }
+.cta-historia { margin: .9rem 0 0; }
+.cta-historia .enllac-historia { font-weight: 700; }
+
+.bloc blockquote {
+  margin: 1.25rem 0 .8rem;
+  padding: .4rem 0 .4rem .85rem;
+  border-left: 3px solid #ab5233;
+  font-size: 1.2rem;
+}
+
+.enllac-historia { display: inline-block; padding-block: .3rem; }
+
+.cos-pagina--historia {
+  grid-template-columns: minmax(10rem, .78fr) minmax(0, 4fr);
+  gap: clamp(1.25rem, 3vw, 2.8rem);
+}
+.cos-pagina--historia .blocs { min-width: 0; }
+.cos-pagina--historia .bloc p { max-width: none; }
+
+.fitxa-context {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .7rem;
+  margin: .15rem 0 1rem;
+}
+.fitxa-context > div {
+  position: relative;
+  min-width: 0;
+  min-height: 7rem;
+  padding: .8rem;
+  border: 1px solid #d5e0d4;
+  border-radius: .7rem;
+  background: #edf2eb;
+}
+.fitxa-context dt { color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.fitxa-context dd { margin: .35rem 0 .2rem; font: 500 clamp(1rem, 1.65vw, 1.35rem)/1.25 var(--serif); overflow-wrap: anywhere; }
+.fitxa-context small { display: block; color: var(--muted); font-size: .78rem; line-height: 1.4; }
+.fitxa-context-hotels dd { padding-right: 3.8rem; }
+.fitxa-context-hotels .mapa-hotels { position: absolute; top: .65rem; right: .45rem; float: none; width: 3.5rem; height: 5rem; margin: 0; }
+.fitxa-context-hotels .punt-mapa { padding-left: .35rem; font-size: .48rem; }
+.context-relat { margin: 0 0 1rem !important; color: var(--ink) !important; }
+.fitxa-reserva { margin: .8rem 0 0; padding: clamp(.85rem, 2vw, 1.2rem); }
+.fitxa-reserva + .titol-mosaic { margin-top: 1.7rem; }
+
+.xifres-relat > div {
+  min-height: 9.5rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: .35rem;
+  border-color: var(--hotel-color);
+  background: var(--hotel-color);
+  color: #f5f2e9;
+}
+.xifres-relat .etiqueta-taxaglobal { font-size: .72rem; font-weight: 700; letter-spacing: .045em; text-transform: uppercase; opacity: .9; }
+.xifres-relat dt { color: #f5f2e9; font-weight: 650; }
+.xifres-relat dd { color: #fffefa; }
+.xifres-relat dd small { color: #e8eee8; font-weight: 500; }
+.grafic-relat { margin-top: 1rem; }
+#bretxa-antelacio .grafic { height: clamp(17rem, 29vw, 21rem); }
+.grafic-relat .subtitol-grafic { margin: 0 0 .45rem; color: var(--muted); font-size: .9rem; }
+.grafic-relat .panells-relat { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.grafic-relat .panells-relat .grafic { height: 14rem; }
+.cos-pagina--historia .panells-relat h3 { margin: 0; font: 650 1rem/1.3 system-ui, sans-serif; }
+.transicio-relat { margin-top: 1rem !important; color: var(--ink) !important; font-weight: 550; }
+
+.xifres-relat {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.45rem, 2vw, 1rem);
+  margin: 1rem 0 .65rem;
+}
+.xifres-relat > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: start;
+  gap: .2rem;
+  padding: clamp(.55rem, 2vw, 1.15rem);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: #edf2eb;
+}
+.xifres-relat dt { font-size: .88rem; line-height: 1.35; }
+.xifres-relat dd { margin: 0; font: clamp(1.55rem, 4vw, 2.6rem)/1.1 var(--serif); }
+.fitxa-reserva { margin: .85rem 0; padding: .8rem; background: #edf2eb; border-radius: .65rem; }
+.etiqueta-exemple { margin: -.25rem 0 .55rem; color: var(--muted); font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.titol-mosaic { margin: 1.1rem 0 .35rem; font: 500 1.2rem/1.3 var(--serif); }
+.mosaic-segments { display: grid; grid-template-rows: var(--row-one) var(--row-two); height: clamp(12rem, 34vw, 19rem); min-height: 12rem; gap: .22rem; overflow: hidden; border-radius: .65rem; }
+.fila-mosaic { display: flex; min-height: 0; gap: .22rem; }
+.cel-la-mosaic { flex: 0 0 var(--proporcio); display: grid; place-items: center; min-width: 0; overflow: hidden; padding: .4rem; background: var(--color); color: #17362f; text-align: center; font-size: clamp(.62rem, 1.3vw, .9rem); font-weight: 700; line-height: 1.25; }
+.fila-mosaic:first-child .cel-la-mosaic:first-child { color: #fffefa; font-size: clamp(.82rem, 2vw, 1.15rem); }
+.llegenda-mosaic { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .3rem .8rem; padding: 0; margin: .55rem 0; list-style: none; font-size: .8rem; }
+.llegenda-mosaic li { display: flex; align-items: flex-start; gap: .4rem; }
+.llegenda-mosaic span { flex: 0 0 .7rem; width: .7rem; height: .7rem; margin-top: .22rem; border-radius: 2px; background: var(--color); }
+.peu-mosaic { margin-top: .35rem; color: var(--muted); font-size: .8rem; }
+.bloc .marc-taula table { min-width: 36rem; }
+.bloc details > .marc-taula { max-width: 100%; }
+.bloc details:focus-within summary { scroll-margin-block: 1rem; }
+.mapa-hotels { float: right; position: relative; width: 7rem; height: 9rem; margin: 0 0 .75rem 1rem; }
+.mapa-hotels svg { width: 100%; height: 100%; }
+.mapa-hotels svg path { fill: #dce7df; stroke: #668075; stroke-width: 2; }
+.punt-mapa { position: absolute; padding-left: .55rem; font-size: .68rem; font-weight: 700; white-space: nowrap; }
+.punt-mapa::before { content: ""; position: absolute; left: 0; top: .48em; width: .38rem; height: .38rem; border-radius: 50%; background: #ab5233; }
+.punt-mapa.lisboa { top: 34%; right: 68%; }
+.punt-mapa.algarve { bottom: 12%; right: 63%; }
+.fitxa-reserva h3 { margin: 0 0 .65rem; font: 600 1rem/1.3 system-ui, sans-serif; }
+.dates-reserva { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6rem, .75fr) minmax(0, 1fr); align-items: center; gap: .55rem; text-align: center; }
+.dates-reserva > div:first-child, .dates-reserva > div:last-child { display: grid; gap: .2rem; font-size: .8rem; }
+.temps-antelacio { position: relative; display: grid; justify-items: center; padding: .5rem .15rem; color: var(--ink); font-size: .8rem; }
+.temps-antelacio::before, .temps-antelacio::after { content: ""; position: absolute; top: 50%; width: 22%; border-top: 1px solid #71897d; }
+.temps-antelacio::before { right: 100%; }.temps-antelacio::after { left: 100%; }
+.fitxa-reserva ul { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: .7rem 0 0; list-style: none; }
+.fitxa-reserva li { padding: .2rem .5rem; border: 1px solid #cbd6cc; border-radius: .4rem; font-size: .77rem; }
+.composicio-segments { display: flex; height: 1.15rem; margin: .6rem 0 .45rem; overflow: hidden; border-radius: 999px; background: #e8ebe6; }
+.tram-composicio { flex: 0 0 var(--proporcio); background: var(--color); }
+.llegenda-composicio { display: flex; flex-wrap: wrap; gap: .35rem .9rem; padding: 0; margin: 0 0 .8rem; list-style: none; font-size: .78rem; }
+.llegenda-composicio li { display: flex; align-items: center; gap: .3rem; }
+.llegenda-composicio span { width: .6rem; height: .6rem; border-radius: 50%; background: var(--color); }
+.bloc .details-segment { margin-top: .8rem; }
+.linia-reserva {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: .35rem;
+  text-align: center;
+  font-size: .82rem;
+  line-height: 1.3;
+}
+.linia-reserva span { border-bottom: 2px solid #647e74; padding-bottom: .2rem; }
+.fitxa-reserva ul { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: .7rem 0 0; list-style: none; }
+.fitxa-reserva li { padding: .15rem .45rem; border: 1px solid var(--line); border-radius: .4rem; font-size: .8rem; }
+.fitxa-reserva + p + p { margin-top: .65rem; }
+.bloc .transicio-relat { margin-top: 1rem; color: var(--ink); font-weight: 650; }
+.grafic-relat { margin: .85rem 0 0; }
+.grafic-relat h3 { margin-bottom: .2rem; }
+.grafic-relat .grafic { height: clamp(19rem, 45vw, 26rem); }
+.grafic-relat figcaption { margin-top: .6rem; }
+.grafic-relat :is(th, td) { padding-inline: clamp(.3rem, 2vw, .7rem); overflow-wrap: anywhere; }
+.enllac-relat { display: inline-block; margin-top: .85rem; }
+.xifres-relat dd small { display: block; color: var(--muted); font: 600 .84rem/1.35 system-ui, sans-serif; }
+.grafic-relat .panells-relat { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.panells-relat > div { padding: .65rem .5rem; border: 1px solid var(--line); border-radius: .65rem; }
+.grafic-relat .panells-relat .grafic { height: 13rem; }
+#comprovacio:has(.panells-relat) { border-color: #adc5b8; }
+
+.vinyetes-guio {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  padding: 0;
+  margin: 1rem 0;
+  list-style: none;
+}
+.vinyetes-guio li { padding: .85rem; border: 1px solid var(--line); border-radius: .55rem; }
+.mini-guio {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: .4rem;
+  min-height: 7rem;
+  margin: .6rem 0;
+  padding: .5rem;
+  background: #edf2eb;
+  border-radius: .4rem;
+  text-align: center;
+  font-size: .74rem;
+}
+.mini-guio b, .mini-enllac { display: block; }
+.mini-guio b { font-size: .96rem; }
+.mini-enllac { text-decoration: underline; }
+.vinyetes-guio li:has(.mini-barres, .mini-conclusio) { grid-column: span 2; }
+.mini-parella { min-width: 0; flex: 1; text-align: center; font-weight: 650; }
+.mini-barres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-top: .55rem; }
+.mini-barra { height: 8.5rem; display: grid; grid-template-rows: 1.2rem minmax(0, 1fr); align-items: end; justify-items: center; }
+.mini-barra > span { white-space: nowrap; font-size: .8rem; font-weight: 650; }
+.mini-barra i { display: block; align-self: end; width: min(3rem, 75%); min-height: .4rem; }
+.mini-urbana i { background: #205e52; }
+.mini-complex i { background: #ab5233; }
+.mini-83 i { height: 83%; }
+.mini-44 i { height: 44%; }
+.mini-52 i { height: 52%; }
+.mini-57 i { height: 57%; }
+.mini-conclusio { width: 100%; text-align: left; }
+.mini-conclusio b { margin-bottom: .45rem; }
+.mini-conclusio span { font-size: .84rem; line-height: 1.5; }
+
+.peu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  padding-block: 1.25rem 1.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+@media (max-width: 42rem) {
+  .barra { flex-wrap: wrap; gap: .6rem; padding-block: .85rem; }
+  .navegacio { width: 100%; }
+  .navegacio a { padding-inline: .62rem; }
+
+  .capcalera-pagina { min-height: 17rem; }
+  .mapa-hotels { width: 5.2rem; height: 7rem; }
+  .dates-reserva { grid-template-columns: minmax(0,1fr) minmax(5rem,.7fr) minmax(0,1fr); gap: .2rem; }
+  .mosaic-segments { height: 12rem; }
+  .cel-la-mosaic { padding: .22rem; font-size: .62rem; }
+  .llegenda-mosaic { grid-template-columns: minmax(0,1fr); }
+  .context-big-idea { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .vinyetes-guio { grid-template-columns: minmax(0, 1fr); }
+  .vinyetes-guio li:has(.mini-barres, .mini-conclusio) { grid-column: auto; }
+  .mini-barra { height: 8rem; }
+  .capcalera-pagina--portada {
+    min-height: 24rem;
+    background-image:
+      linear-gradient(0deg, rgb(9 33 28 / .97), rgb(9 33 28 / .62) 70%, rgb(9 33 28 / .12)),
+      url("costa-portuguesa.jpg");
+    background-position: center, 60% center;
+  }
+
+  .cos-pagina { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .cos-pagina--historia { grid-template-columns: minmax(0, 1fr); }
+  .fitxa-context { grid-template-columns: minmax(0, 1fr); }
+  .fitxa-context > div { min-height: auto; }
+  .grafic-relat .panells-relat { grid-template-columns: minmax(0, 1fr); }
+  .index-pagina { position: static; padding: 0; }
+  .index-pagina ul { display: flex; flex-wrap: wrap; gap: .35rem; }
+
+  .index-pagina a {
+    padding: .43rem .63rem;
+    border: 1px solid #c7d4c8;
+    border-radius: .45rem;
+    background: var(--white);
+    font-size: .86rem;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .mini-guio:has(.mini-barres) { flex-direction: column; align-items: stretch; gap: .8rem; }
+  .mini-parella { width: 100%; }
+  .mini-barra { height: 6rem; }
+}
+
+/* Dossier metodològic de la PAC 3. */
+.indicadors-metode { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 1rem 0; border-block: 1px solid var(--line); background: #f5f6f1; }
+.indicadors-metode > div { padding: .8rem 1rem; }
+.indicadors-metode > div + div { border-left: 1px solid var(--line); }
+.indicadors-metode dt { color: var(--muted); font-size: .78rem; font-weight: 650; }
+.indicadors-metode dd { margin: .2rem 0 0; color: var(--ink); font: 500 clamp(1.3rem, 2.4vw, 2rem)/1.15 var(--serif); }
+.diagrama-filtratge { display: grid; justify-items: center; gap: .45rem; margin: 1rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: .75rem; background: #f8f8f3; text-align: center; }
+.diagrama-filtratge figcaption, .arquitectura-metode figcaption { width: 100%; margin-bottom: .2rem; font-weight: 700; }
+.mostra-pas { display: grid; gap: .12rem; width: min(100%, 26rem); padding: .7rem 1rem; border: 1px solid #d5ddd4; border-radius: .6rem; background: #fffefa; }
+.mostra-pas strong { color: var(--ink); font: 500 1.65rem/1.1 var(--serif); }
+.mostra-pas small, .filtre-fletxa span { color: var(--muted); font-size: .82rem; }
+.mostra-final { border-color: #9db8a8; background: #eff4ef; }
+.filtre-fletxa { display: grid; color: #647e74; font-size: 1.2rem; line-height: 1.1; }
+.repartiment-hotels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; width: min(100%, 34rem); margin-top: .2rem; }
+.repartiment-hotels > div { display: grid; gap: .2rem; padding: .6rem; border-bottom: 4px solid var(--hotel); background: #fffefa; }
+.repartiment-hotels strong { font: 500 1.3rem/1.15 var(--serif); }
+.formules-metode { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; margin: .8rem 0; }
+.formula-metode { padding: .75rem; border: 1px solid var(--line); border-radius: .6rem; background: #f7f7f2; }
+.formula-metode h4 { margin: 0 0 .45rem; font-size: .88rem; }
+.formula-metode p { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: 0; font-size: .8rem; }
+.formula-metode p span { padding: .3rem .4rem; border: 1px solid #d9dfd7; border-radius: .3rem; background: white; }
+.formula-metode p > strong { color: var(--ink); }
+.trams-metode { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .3rem; padding: 0; margin: .75rem 0; list-style: none; }
+.trams-metode li { display: grid; justify-items: center; gap: .1rem; padding: .65rem .3rem; border-top: 3px solid #71897d; background: #f0f3ed; text-align: center; }
+.trams-metode li:last-child { border-color: #ab5233; }
+.trams-metode strong { font: 500 1.05rem/1.2 var(--serif); }
+.trams-metode span { color: var(--muted); font-size: .74rem; }
+.formula-reponderacio { padding: .75rem; border-left: 3px solid #205e52; background: #f0f3ed; }
+.bretxes-reponderades { display: flex; align-items: center; justify-content: center; gap: 1.2rem; margin: .8rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: #f8f8f3; }
+.bretxes-reponderades > div { display: grid; justify-items: center; gap: .15rem; text-align: center; }
+.bretxes-reponderades strong { font: 500 1.6rem/1.15 var(--serif); }
+.bretxes-reponderades small { color: var(--muted); }
+.public-metode { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; padding: 0; list-style: none; }
+.public-metode li { display: grid; align-content: start; gap: .25rem; padding: .8rem; border-top: 3px solid #71897d; background: #f4f5ef; }
+.public-metode span { color: var(--muted); font-size: .88rem; }
+.evolucio-idea { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0; }
+.evolucio-idea article { padding: .9rem; border: 1px solid var(--line); border-radius: .65rem; background: #f6f6f0; }
+.evolucio-idea article:last-child { border-color: #9db8a8; background: #edf3ee; }
+.evolucio-idea article > span { color: var(--muted); font-size: .77rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.evolucio-idea blockquote { margin: .5rem 0 0; font: 500 1.15rem/1.4 var(--serif); }
+.guio-final { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; padding: 0; margin: 1rem 0; list-style: none; counter-reset: storyboard; }
+.vinyeta-metode { position: relative; min-width: 0; padding: .9rem; border: 1px solid var(--line); border-radius: .65rem; background: #fffefa; counter-increment: storyboard; }
+.vinyeta-metode:nth-child(4), .vinyeta-metode:nth-child(7) { grid-column: 1 / -1; }
+.vinyeta-metode h3 { margin: 0 0 .55rem; padding-left: 2rem; font: 500 1.15rem/1.3 var(--serif); }
+.vinyeta-metode p + p { margin-top: .3rem; }
+.revisions-analitiques h4, .fitxes-critica h4 { margin: 0 0 .65rem; }
+.revisions-analitiques p + p, .fitxes-critica p + p { margin-top: .55rem; }
+.vinyetes-guio h3 { margin: 0 0 .7rem; }
+.numero-vinyeta { position: absolute; top: .75rem; left: .8rem; display: grid; width: 1.55rem; height: 1.55rem; place-items: center; border-radius: 50%; background: #e9eee8; color: var(--ink); font-size: .75rem; font-weight: 750; }
+.miniatura-metode { display: flex; align-items: center; justify-content: space-around; gap: .4rem; min-height: 5rem; margin: .5rem 0 .7rem; padding: .65rem; overflow: hidden; border-radius: .45rem; background: #edf2eb; color: var(--ink); text-align: center; font-size: .78rem; font-weight: 700; }
+.miniatura-metode > span { display: inline-grid; place-items: center; min-height: 2rem; padding: .2rem .4rem; }
+.miniatura-1 { border-bottom: 2px solid #71897d; }
+.miniatura-1 span:nth-child(2) { flex: 1; min-height: 3.5rem; border: 1px solid #aebeb3; }
+.miniatura-2 { justify-content: space-evenly; }
+.miniatura-2 span:first-child, .miniatura-2 span:last-child { border-bottom: 1px solid #71897d; }
+.miniatura-3 span { border: 1px solid #d5ddd4; border-radius: .4rem; background: #fffefa; }
+.miniatura-3 span:last-child { background: #dce9df; }
+.miniatura-4 { min-height: 4rem; }
+.miniatura-4 span { flex: 1; border-bottom: 1rem solid #7253A3; }
+.miniatura-4 span:nth-child(2) { border-color: #316E9F; }
+.miniatura-5 span { flex: 1; height: 1.25rem; background: #bac5ce; }
+.miniatura-5 span:nth-child(2) { background: #7253A3; }
+.miniatura-5 span:nth-child(3) { border-left: 2px solid #314c42; }
+.miniatura-6 span { flex: 1; border-bottom: 2px solid #70847b; }
+.miniatura-6 span::after { content: "●"; display: block; color: #205e52; }
+.miniatura-6 span:last-child::after { color: #ab5233; }
+.miniatura-7 { justify-content: center; font: 500 1.1rem/1.2 var(--serif); }
+.miniatura-7 span + span::before { content: "→"; padding-right: .4rem; color: #71897d; }
+.vinyeta-metode p { margin: .3rem 0; font-size: .88rem; }
+.vinyeta-metode > a { display: inline-block; margin-top: .35rem; font-size: .85rem; font-weight: 700; }
+.paletes-metode { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: .8rem 0; }
+.paletes-metode > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; padding: .75rem; border: 1px solid var(--line); border-radius: .55rem; }
+.paletes-metode > div > strong { grid-column: 1 / -1; }
+.paletes-metode span { padding: .35rem .45rem; border-radius: .3rem; background: var(--mostra); color: #17362f; font-size: .79rem; font-weight: 650; }
+.paletes-metode span[style*="#205e52"], .paletes-metode span[style*="#ab5233"], .paletes-metode span[style*="#7253A3"], .paletes-metode span[style*="#316E9F"], .paletes-metode span[style*="#66727D"] { color: #fffefa; }
+.mostres-tipografia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.mostres-tipografia p { margin: 0; padding: .7rem; background: #f4f5ef; }
+.mostra-serif { font: 500 1.1rem/1.35 var(--serif); }
+.mostra-sans { font: 500 .95rem/1.5 system-ui, sans-serif; }
+.arquitectura-metode { padding: .9rem; border: 1px solid var(--line); border-radius: .65rem; background: #f7f7f2; }
+.arquitectura-metode ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; padding: 0; margin: .55rem 0 0; list-style: none; text-align: center; }
+.arquitectura-metode li { display: grid; align-content: center; min-height: 4rem; padding: .5rem; border-left: 3px solid #71897d; background: #fffefa; font-size: .82rem; font-weight: 650; }
+.arquitectura-metode li:nth-child(2) { border-color: #ab5233; }
+.arquitectura-metode li span { color: var(--muted); font-size: .72rem; }
+.linia-temporal-metode { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; padding: 0; list-style: none; counter-reset: fases; }
+.linia-temporal-metode li { position: relative; padding: .7rem; border-top: 2px solid #71897d; background: #f4f5ef; counter-increment: fases; }
+.linia-temporal-metode li > span { color: #71897d; font: 500 1.25rem/1.2 var(--serif); }
+.linia-temporal-metode strong { display: block; margin: .2rem 0; font-size: .88rem; }
+.linia-temporal-metode p { margin: 0; color: var(--muted); font-size: .8rem; }
+.introduccio-proces { padding: .9rem 1rem; border-left: 4px solid #205e52; background: #edf2eb; font-size: 1.05rem; }
+.revisions-analitiques { display: grid; gap: .65rem; }
+.revisions-analitiques article, .fitxes-critica article { padding: .8rem; border: 1px solid var(--line); border-radius: .55rem; background: #fffefa; }
+.revisions-analitiques h4, .fitxes-critica h4 { margin: 0 0 .4rem; }
+.revisions-analitiques p, .fitxes-critica p { margin: .3rem 0; }
+.revisions-analitiques p strong, .fitxes-critica p strong { display: inline-block; min-width: 9.5rem; color: #315d50; }
+.fitxes-critica { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.reflexio-esborrany { margin: .7rem 0; padding: 1rem; border-left: 4px solid #ab5233; background: #f7f1e9; }
+.reflexio-esborrany > strong { color: #753b29; }
+.referencies-metode > li { margin-bottom: .75rem; }
+.referencies-metode p { margin: .25rem 0; }
+
+@media (max-width: 42rem) {
+  .indicadors-metode { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .indicadors-metode > div:nth-child(3) { border-left: 0; }
+  .indicadors-metode > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .formules-metode { grid-template-columns: minmax(0, 1fr); }
+  .public-metode, .paletes-metode, .mostres-tipografia, .evolucio-idea { grid-template-columns: minmax(0, 1fr); }
+  .guio-final { grid-template-columns: minmax(0, 1fr); }
+  .vinyeta-metode:nth-child(4), .vinyeta-metode:nth-child(7) { grid-column: auto; }
+  .arquitectura-metode ol { grid-template-columns: minmax(0, 1fr); }
+  .linia-temporal-metode { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fitxes-critica { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Relat final d’Història: context geogràfic, composició i troballa. */
+.geografia-hotels {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.35fr) minmax(0, .82fr);
+  align-items: center;
+  gap: clamp(.55rem, 1.8vw, 1.2rem);
+  margin: .2rem 0 1.35rem;
+}
+.fitxa-hotel { min-width: 0; overflow: hidden; border-radius: .75rem; background: #f0f2ec; }
+.fitxa-hotel img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.fitxa-hotel-urba { border-bottom: 4px solid #205e52; }
+.fitxa-hotel-algarve { border-bottom: 4px solid #ab5233; }
+@media (min-width: 42.01rem) { .fitxa-hotel-algarve { transform: translateY(4.2rem); } }
+.fitxa-hotel p, .fitxa-hotel h3 { margin-inline: .8rem; }
+.fitxa-hotel .lloc-foto { margin-top: .65rem; margin-bottom: .1rem; color: var(--muted); font-size: .75rem; font-weight: 720; letter-spacing: .06em; text-transform: uppercase; }
+.fitxa-hotel h3 { font: 500 1.15rem/1.2 var(--serif); }
+.fitxa-hotel .reserves-hotel { margin-top: .25rem; margin-bottom: .75rem; color: var(--ink); font-size: .85rem; font-weight: 700; }
+.mapa-portugal { min-width: 0; margin: 0; text-align: center; }
+.mapa-portugal img { display: block; width: min(calc(100% + 2.5rem), 26.5rem); max-height: 28rem; margin-inline: -1.25rem; }
+.mapa-portugal figcaption { color: var(--muted); font-size: .76rem; line-height: 1.45; }
+.mapa-portugal figcaption small { font-size: .7rem; }
+.credit-fotos { grid-column: 1 / -1; margin: -.25rem 0 0 !important; color: var(--muted); font-size: .72rem; line-height: 1.45; }
+.indicadors-mostra { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.25rem 0; border-block: 1px solid var(--line); background: #f7f7f2; }
+.indicadors-mostra > div { display: grid; align-content: center; min-width: 0; padding: .8rem clamp(.55rem, 1.7vw, 1.2rem); }
+.indicadors-mostra > div + div { border-left: 1px solid var(--line); }
+.indicadors-mostra strong { font: 500 clamp(1.45rem, 3.2vw, 2.25rem)/1.15 var(--serif); font-variant-numeric: tabular-nums; }
+.indicadors-mostra span { font-size: .82rem; font-weight: 700; }
+.indicadors-mostra small { color: var(--muted); font-size: .72rem; }
+.font-dades { margin-top: .5rem !important; font-size: .83rem; }
+.fitxa-reserva > p:last-child { margin-top: .7rem; }
+.mosaic-bloc { margin-top: 1.4rem; }
+.mosaic-bloc > h3, .cos-pagina--historia .bloc > h3 { margin: 1.75rem 0 .7rem; font: 500 clamp(1.25rem, 2.15vw, 1.65rem)/1.25 var(--serif); }
+.mosaic-segments { height: clamp(13rem, 31vw, 19rem); }
+.cel-la-mosaic { color: var(--text-color); }
+.fila-mosaic:first-child .cel-la-mosaic:first-child { color: #fffefa; }
+.llegenda-mosaic { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.taxa-definicio { margin-top: .9rem !important; padding-top: .7rem; border-top: 1px solid var(--line); font-size: .88rem; }
+.bretxa-global { display: flex; align-items: baseline; justify-content: center; gap: .75rem; margin: .4rem 0 .7rem; color: var(--muted); }
+.bretxa-global strong { color: var(--ink); font: 500 1.22rem/1.2 var(--serif); }
+.bretxa-global span { font-size: .82rem; }
+.bretxa-maxima { display: flex; align-items: baseline; gap: .65rem; margin: .5rem 0; padding: .75rem 1rem; border-left: 3px solid #526b61; background: #f0f2ec; }
+.bretxa-maxima strong { font: 500 1.35rem/1.2 var(--serif); }
+.bretxa-maxima span { color: var(--muted); font-size: .86rem; }
+.interpretacio-relat { margin-top: .9rem !important; }
+.comparacio-composicio { display: grid; gap: 1.1rem; margin: 1.2rem 0 .6rem; }
+.fila-composicio { min-width: 0; }
+.fila-composicio > strong { display: block; margin-bottom: .35rem; font-size: .86rem; }
+.barra-apilada { display: flex; width: 100%; min-width: 0; height: clamp(2.6rem, 5vw, 3.5rem); overflow: hidden; border-radius: .45rem; background: #edf0ec; }
+.segment-apilat { display: grid; flex: 0 0 var(--proporcio); min-width: 0; place-items: center; overflow: hidden; background: var(--color); color: var(--text-color); font-size: clamp(.61rem, 1vw, .83rem); font-weight: 750; font-variant-numeric: tabular-nums; }
+.llegenda-segments { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .35rem 1rem; margin: .65rem 0; padding: 0; list-style: none; font-size: .79rem; }
+.llegenda-segments li { display: flex; align-items: flex-start; min-width: 0; max-width: 100%; gap: .35rem; overflow-wrap: anywhere; }
+.llegenda-segments span { width: .72rem; height: .72rem; flex: 0 0 .72rem; border-radius: 2px; background: var(--color); }
+.canvi-composicio { display: grid; justify-items: center; gap: .3rem; margin: .75rem 0 .2rem; padding: .65rem .8rem; border-left: 3px solid var(--segment-color, #7253A3); background: #f5f2f8; }
+.canvi-composicio .titol-canvi { color: var(--muted); font-size: .8rem; font-weight: 650; }
+.canvi-pes { display: flex; align-items: center; justify-content: center; gap: clamp(.6rem, 3vw, 1.7rem); }
+.canvi-pes > div { display: grid; justify-items: center; gap: .08rem; }
+.canvi-pes strong { color: var(--segment-color, #7253A3); font: 600 1.25rem/1.2 var(--serif); font-variant-numeric: tabular-nums; }
+.canvi-pes small { color: var(--muted); font-size: .7rem; line-height: 1.25; text-align: center; }
+.canvi-pes > i { color: var(--muted); font-style: normal; }
+.peu-composicio { margin: .45rem 0 .7rem !important; color: var(--muted); font-size: .96rem; }
+#bretxa-segments .grafic { height: clamp(18rem, 35vw, 24rem); }
+#taxes-segments .grafic { height: 25rem; }
+#comprovacio { border-color: #b6c8bd; box-shadow: 0 8px 26px rgb(22 53 44 / .07); }
+.anotacions-troballa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: .9rem 0; }
+.anotacions-troballa p { display: grid; gap: .15rem; padding: .8rem; border-top: 3px solid #205e52; background: #f2f4ef; }
+.anotacions-troballa p + p { border-color: #ab5233; }
+.anotacions-troballa strong { color: var(--ink); }
+.anotacions-troballa span { font-size: .9rem; }
+.revelacio-relat { margin-top: .9rem !important; color: var(--ink) !important; font: 500 clamp(1.12rem, 2.1vw, 1.48rem)/1.42 var(--serif) !important; }
+.tancament-relat { padding: clamp(1rem, 3vw, 2rem); border: 1px solid #d5e0d4; border-radius: .8rem; background: #f1f3ed; }
+.tancament-relat .missatge-final { color: var(--ink); font: 500 clamp(1.4rem, 2.8vw, 2.15rem)/1.35 var(--serif); text-wrap: balance; }
+.recorregut-final { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin: 1.25rem 0; }
+.recorregut-final article { min-width: 0; padding: .75rem; border-top: 2px solid #71897d; background: rgb(255 254 250 / .7); }
+.recorregut-final article + article { position: relative; }
+.recorregut-final span { color: var(--muted); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.recorregut-final strong { display: block; margin: .25rem 0; font: 500 clamp(1.2rem, 2vw, 1.7rem)/1.2 var(--serif); }
+.recorregut-final p { font-size: .82rem; }
+.tancament-relat > p:not(.missatge-final) { margin-top: .8rem; }
+.tancament-relat .limitacio-relat { padding-top: .65rem; border-top: 1px solid #d7ddd4; color: var(--muted); font-size: .84rem; }
+
+@media (max-width: 60rem) {
+  .geografia-hotels { grid-template-columns: minmax(0, .82fr) minmax(0, 1.35fr) minmax(0, .82fr); }
+  .fitxa-hotel p, .fitxa-hotel h3 { margin-inline: .55rem; }
+}
+@media (max-width: 42rem) {
+  .geografia-hotels { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: start; }
+  .mapa-portugal { grid-column: 1 / -1; grid-row: 1; width: min(100%, 22rem); justify-self: center; }
+  .mapa-portugal img { width: min(100%, 22rem); margin-inline: auto; }
+  .fitxa-hotel img { aspect-ratio: 4 / 3; }
+  .credit-fotos { grid-column: 1 / -1; }
+  .indicadors-mostra { grid-template-columns: minmax(0, 1fr); }
+  .indicadors-mostra > div { grid-template-columns: minmax(5rem, .7fr) 1fr; gap: 0 .5rem; padding: .55rem .75rem; }
+  .indicadors-mostra > div + div { border-top: 1px solid var(--line); border-left: 0; }
+  .indicadors-mostra strong { grid-row: span 2; align-self: center; }
+  .anotacions-troballa { grid-template-columns: minmax(0, 1fr); }
+  .recorregut-final { grid-template-columns: minmax(0, 1fr); }
+  .bretxa-global, .bretxa-maxima { align-items: flex-start; flex-direction: column; gap: .2rem; }
+}
+@media (max-width: 22.5rem) {
+  .geografia-hotels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .4rem; }
+  .mapa-portugal { width: min(100%, 18rem); }
+  .fitxa-hotel p, .fitxa-hotel h3 { margin-inline: .4rem; }
+  .fitxa-hotel h3 { font-size: 1rem; }
+  .fitxa-hotel .reserves-hotel { font-size: .76rem; }
+  .mosaic-segments { height: 12.5rem; }
+  .cel-la-mosaic { padding: .18rem; font-size: .58rem; }
+  #taxes-segments .grafic { height: 23rem; }
+  .indicadors-mostra strong { font-size: 1.35rem; }
+}
+
+/* Ajustos de contrast de les xifres globals d’Història */
+.cos-pagina--historia .xifres-relat > div { min-height: 7rem; flex-direction: column; justify-content: center; gap: .3rem; border-color: var(--hotel-color); background: var(--hotel-color); color: #f5f2e9; }
+.cos-pagina--historia .xifres-relat .etiqueta-taxaglobal { color: #f5f2e9; }
+.cos-pagina--historia .xifres-relat dt { color: #f5f2e9; font-weight: 650; }
+.cos-pagina--historia .xifres-relat dd { color: #fffefa; }
+.cos-pagina--historia .xifres-relat dd small { color: #e8eee8; }
+@media (max-width: 42rem) { .cos-pagina--historia .xifres-relat { grid-template-columns: minmax(0, 1fr); } .cos-pagina--historia .xifres-relat > div { min-height: 6rem; } }
