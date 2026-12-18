@@ -1,0 +1,53 @@
+name: Desplega la web a GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descarrega el repositori
+        uses: actions/checkout@v4
+
+      - name: Configura Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Prepara el CSV per a l'anàlisi
+        run: |
+          mkdir -p inputs
+          cp data/hotel_bookings.csv inputs/hotel_bookings.csv
+
+      - name: Genera i valida la web
+        run: |
+          python -m scripts.build
+          python -m scripts.check --release
+
+      - name: Configura GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Puja l'artefacte del lloc
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Desplega a GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
